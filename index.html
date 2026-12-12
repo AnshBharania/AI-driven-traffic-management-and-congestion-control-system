@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>TRAFFIC//INTEL | Intelligent Traffic Command</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">⌁</div>
+      <div><div class="brand-name">TRAFFIC<span>//INTEL</span></div><div class="brand-sub">SMART MOBILITY PLATFORM</div></div>
+      <button class="mobile-close" id="closeNav" aria-label="Close navigation">×</button>
+    </div>
+    <div class="nav-caption">COMMAND</div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+      <button class="nav-link" data-page="network"><span>⌖</span> Traffic Network</button>
+      <button class="nav-link" data-page="analytics"><span>◷</span> Congestion Analytics</button>
+      <button class="nav-link" data-page="signals"><span>🚦</span> Signal Advisory</button>
+      <button class="nav-link" data-page="vehicles"><span>▤</span> Vehicle Insights</button>
+      <button class="nav-link" data-page="surveillance"><span>▣</span> Surveillance <i class="nav-count">9</i></button>
+    </nav>
+    <div class="nav-caption">INTELLIGENCE</div>
+    <nav class="nav">
+      <button class="nav-link" data-page="sources"><span>◉</span> Data Sources</button>
+      <button class="nav-link" data-page="alerts"><span>⚑</span> Alerts & Incidents <i class="nav-count">3</i></button>
+      <button class="nav-link" data-page="about"><span>ⓘ</span> Project Overview</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="health-card"><div class="health-top"><span class="pulse"></span> PROTOTYPE ONLINE</div><div class="health-sub">Simulation environment active</div><div class="health-line"><span></span></div><div class="health-foot"><span>DEMO MODE</span><span>v1.0.0</span></div></div>
+      <div class="user-row"><div class="avatar">TM</div><div><b>Traffic Operator</b><small>Control room access</small></div><span class="user-dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="menu-btn" id="openNav">☰</button><div><div class="crumb">INTELLIGENT TRANSPORTATION SYSTEM <span>/</span> <b id="crumbName">OVERVIEW</b></div><h1 id="pageTitle">Traffic Command Centre</h1></div></div>
+      <div class="top-actions"><div class="live-chip"><i></i> SIMULATION ACTIVE</div><div class="clock" id="clock">--:--:--</div><button class="icon-btn" id="refreshBtn" title="Refresh simulation">↻</button><div class="avatar top-avatar">AB</div></div>
+    </header>
+
+    <section class="page active" id="page-overview">
+      <div class="welcome-row"><div><div class="eyebrow">NETWORK SITUATION / DELHI REGION</div><p class="intro">A unified view of traffic conditions, congestion intelligence and operator advisories.</p></div><div class="date-chip" id="dateLabel">TODAY</div></div>
+      <div class="kpi-grid">
+        <article class="kpi"><div class="kpi-head"><span>TOTAL VEHICLES DETECTED</span><span class="kpi-icon cyan">▤</span></div><div class="kpi-value" id="kpiVehicles">1,284</div><div class="kpi-foot"><span class="positive">↗ 8.4%</span><span>vs previous interval</span></div><div class="sparkline cyan-line">▁▂▃▂▄▃▅▄▆▇</div></article>
+        <article class="kpi"><div class="kpi-head"><span>AVERAGE NETWORK SPEED</span><span class="kpi-icon blue">⌁</span></div><div class="kpi-value"><span id="kpiSpeed">28.6</span><small>km/h</small></div><div class="kpi-foot"><span class="positive">↗ 2.1%</span><span>estimated corridor speed</span></div><div class="sparkline blue-line">▆▅▅▄▃▄▅▆▅▇</div></article>
+        <article class="kpi"><div class="kpi-head"><span>ROAD OCCUPANCY</span><span class="kpi-icon amber">▥</span></div><div class="kpi-value"><span id="kpiOccupancy">67</span><small>%</small></div><div class="kpi-foot"><span class="warning-text">Elevated</span><span>estimated space utilization</span></div><div class="sparkline amber-line">▂▃▃▄▅▄▆▅▆▇</div></article>
+        <article class="kpi"><div class="kpi-head"><span>ACTIVE BOTTLENECKS</span><span class="kpi-icon red">⚑</span></div><div class="kpi-value" id="kpiBottlenecks">03</div><div class="kpi-foot"><span class="danger-text">Needs attention</span><span>monitored locations</span></div><div class="sparkline red-line">▁▂▂▄▃▅▄▆▇▆</div></article>
+      </div>
+
+      <div class="content-grid overview-grid">
+        <section class="panel map-panel">
+          <div class="panel-heading"><div><div class="panel-kicker">GEOSPATIAL MONITORING</div><h2>Traffic Network</h2></div><button class="text-btn" data-goto="network">Open network ↗</button></div>
+          <div class="map-toolbar"><span class="map-tag"><i class="dot green"></i> Free flow</span><span class="map-tag"><i class="dot amber"></i> Moderate</span><span class="map-tag"><i class="dot red"></i> Heavy</span><span class="map-mode">ILLUSTRATIVE MAP</span></div>
+          <div class="city-map" id="cityMap">
+            <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice" aria-label="Illustrative road network map">
+              <defs><pattern id="blocks" width="68" height="68" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="48" height="44" rx="5" fill="#11283a" stroke="#1b3b50" stroke-width="1"/></pattern></defs>
+              <rect width="900" height="430" fill="url(#blocks)"/>
+              <g fill="none" stroke="#29475c" stroke-width="19" opacity=".9"><path d="M-30 300 C150 250 230 280 370 205 S650 100 940 155"/><path d="M110 -30 C190 100 260 170 320 460"/><path d="M590 -30 C540 90 600 220 780 460"/><path d="M-30 80 C180 140 370 95 930 350"/></g>
+              <g fill="none" stroke="#54748b" stroke-width="2" stroke-dasharray="10 9"><path d="M-30 300 C150 250 230 280 370 205 S650 100 940 155"/><path d="M110 -30 C190 100 260 170 320 460"/><path d="M590 -30 C540 90 600 220 780 460"/><path d="M-30 80 C180 140 370 95 930 350"/></g>
+              <g fill="#8ca8bb" font-size="12" font-family="monospace" opacity=".8"><text x="65" y="260">RING ROAD</text><text x="660" y="125">NORTH CORRIDOR</text><text x="350" y="390">SECTOR CONNECTOR</text><text x="690" y="330">INNER RING</text></g>
+              <g class="map-pins"><g class="pin-group" transform="translate(280 210)"><circle r="19" class="halo red-halo"/><circle r="7" class="pin-dot red-pin"/><text x="17" y="-13">JUNCTION 01</text></g><g class="pin-group" transform="translate(635 140)"><circle r="19" class="halo amber-halo"/><circle r="7" class="pin-dot amber-pin"/><text x="17" y="-13">JUNCTION 02</text></g><g class="pin-group" transform="translate(480 310)"><circle r="19" class="halo green-halo"/><circle r="7" class="pin-dot green-pin"/><text x="17" y="-13">JUNCTION 03</text></g><g class="pin-group" transform="translate(770 285)"><circle r="19" class="halo amber-halo"/><circle r="7" class="pin-dot amber-pin"/><text x="-105" y="-16">JUNCTION 04</text></g></g>
+            </svg>
+            <div class="map-overlay-label">NETWORK VIEW <b>04 NODES</b></div><div class="map-scale">N ↑<br>━━━ 2 KM</div>
+          </div>
+          <div class="map-bottom"><span><b>04</b> monitored junctions</span><span><b>12.8 km</b> illustrative network</span><span class="muted">Map geometry is a visual mock-up</span></div>
+        </section>
+
+        <section class="panel score-panel">
+          <div class="panel-heading"><div><div class="panel-kicker">MULTI-PARAMETER ANALYSIS</div><h2>Congestion Intelligence</h2></div><span class="mini-label">INDEX / 100</span></div>
+          <div class="score-layout"><div class="gauge" id="mainGauge"><div class="gauge-inner"><b id="mainScore">64</b><span>CONGESTION<br>SCORE</span></div></div><div class="score-summary"><span class="status-pill moderate" id="mainStatus">MODERATE–HEAVY</span><h3 id="mainSeverity">Elevated traffic load</h3><p>Composite index combines density, speed impairment and spot occupancy.</p></div></div>
+          <div class="weight-list"><div class="weight-row"><div><span>Traffic density</span><b>45%</b></div><div class="progress"><i style="width:72%"></i></div></div><div class="weight-row"><div><span>Speed impairment</span><b>35%</b></div><div class="progress blue"><i style="width:58%"></i></div></div><div class="weight-row"><div><span>Spot occupancy</span><b>20%</b></div><div class="progress amber"><i style="width:61%"></i></div></div></div>
+          <div class="formula-note">DESIGN WEIGHTS FROM PROJECT PRESENTATION · PROPOSED HEURISTIC</div>
+        </section>
+      </div>
+
+      <div class="content-grid lower-grid">
+        <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">CORRIDOR TELEMETRY</div><h2>Road Segment Status</h2></div><button class="text-btn" data-goto="network">View all ↗</button></div><div class="table-wrap"><table><thead><tr><th>ROAD SEGMENT</th><th>VEHICLES</th><th>AVG SPEED</th><th>DENSITY</th><th>STATUS</th></tr></thead><tbody id="segmentRows"></tbody></table></div></section>
+        <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">DECISION SUPPORT</div><h2>Operator Advisories</h2></div><span class="mini-label">3 ACTIVE</span></div><div class="advisory-list">
+          <div class="advisory"><div class="advisory-icon amber-bg">↗</div><div><b>Green phase extension suggested</b><p>North Junction queue is elevated. Proposed extension: +20 seconds, within the 15–60 second design bound.</p><small>RULE-BASED RECOMMENDATION</small></div></div>
+          <div class="advisory"><div class="advisory-icon blue-bg">⇄</div><div><b>Evaluate alternate corridor</b><p>Consider checking parallel route capacity before issuing a diversion advisory.</p><small>ROUTE EVALUATION</small></div></div>
+          <div class="advisory"><div class="advisory-icon green-bg">✓</div><div><b>Human approval required</b><p>All recommendations remain subject to traffic-operator review.</p><small>SAFETY SUPERVISION</small></div></div>
+        </div></section>
+      </div>
+    </section>
+
+    <section class="page" id="page-network">
+      <div class="page-intro"><div><div class="eyebrow">GEOSPATIAL OPERATIONS</div><p>Monitor road segments and identify locations that may require operator attention.</p></div><span class="demo-badge">ILLUSTRATIVE NETWORK</span></div>
+      <section class="panel full-map-panel"><div class="panel-heading"><div><div class="panel-kicker">ROAD NETWORK OVERVIEW</div><h2>Delhi Corridor Monitor</h2></div><span class="mini-label">4 NODES · DEMO DATA</span></div><div class="city-map large-map"><svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice"><rect width="900" height="430" fill="#0a1c2b"/><g stroke="#1b394d" stroke-width="1" fill="none"><path d="M0 40H900M0 100H900M0 160H900M0 220H900M0 280H900M0 340H900M0 400H900M70 0V430M140 0V430M210 0V430M280 0V430M350 0V430M420 0V430M490 0V430M560 0V430M630 0V430M700 0V430M770 0V430M840 0V430"/></g><g stroke="#34566d" stroke-width="20" fill="none"><path d="M-20 320L920 80M80 -20L400 460M600 -20L510 460M-20 80L920 350"/></g><g stroke="#7894a8" stroke-width="2" stroke-dasharray="9 9" fill="none"><path d="M-20 320L920 80M80 -20L400 460M600 -20L510 460M-20 80L920 350"/></g><g fill="#a8bfce" font-family="monospace" font-size="14"><text x="80" y="275">RING ROAD — NORTH</text><text x="640" y="115">CENTRAL AVENUE</text><text x="365" y="385">SECTOR CONNECTOR</text><text x="650" y="320">INNER RING — EAST</text></g><g transform="translate(280 230)"><circle r="23" fill="#ff667a" opacity=".16"/><circle r="8" fill="#ff667a"/><text x="18" y="-15" fill="#fff" font-size="12">HEAVY</text></g><g transform="translate(650 145)"><circle r="23" fill="#ffbf5b" opacity=".16"/><circle r="8" fill="#ffbf5b"/><text x="18" y="-15" fill="#fff" font-size="12">MODERATE</text></g><g transform="translate(470 315)"><circle r="23" fill="#43e6a1" opacity=".16"/><circle r="8" fill="#43e6a1"/><text x="18" y="-15" fill="#fff" font-size="12">FREE FLOW</text></g><g transform="translate(790 280)"><circle r="23" fill="#ffbf5b" opacity=".16"/><circle r="8" fill="#ffbf5b"/><text x="-95" y="-15" fill="#fff" font-size="12">MODERATE</text></g></svg></div></section>
+      <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">SEGMENT DETAILS</div><h2>Monitored Corridors</h2></div><span class="mini-label">SIMULATED READINGS</span></div><div class="table-wrap"><table><thead><tr><th>SEGMENT</th><th>VEHICLES</th><th>SPEED</th><th>OCCUPANCY</th><th>CONDITION</th><th>OPERATOR NOTE</th></tr></thead><tbody id="networkRows"></tbody></table></div></section>
+    </section>
+
+    <section class="page" id="page-analytics">
+      <div class="page-intro"><div><div class="eyebrow">TRAFFIC PATTERN ANALYSIS</div><p>Understand the indicators contributing to the composite congestion score.</p></div><span class="demo-badge">SIMULATED ANALYTICS</span></div>
+      <div class="kpi-grid three"><article class="kpi"><div class="kpi-head">COMPOSITE SCORE</div><div class="kpi-value">64<small>/100</small></div><div class="kpi-foot"><span class="warning-text">Moderate–Heavy</span><span>current demo state</span></div></article><article class="kpi"><div class="kpi-head">SPATIAL DENSITY</div><div class="kpi-value">42.8<small>veh/km/lane</small></div><div class="kpi-foot"><span>Illustrative estimate</span></div></article><article class="kpi"><div class="kpi-head">SPEED IMPAIRMENT</div><div class="kpi-value">58<small>/100</small></div><div class="kpi-foot"><span>Normalized indicator</span></div></article></div>
+      <div class="content-grid analytics-grid"><section class="panel"><div class="panel-heading"><div><div class="panel-kicker">INDEX COMPONENTS</div><h2>Weighted Indicator Contribution</h2></div></div><div class="chart-bars"><div class="chart-row"><span>Density <small>45% weight</small></span><div class="chart-track"><i style="width:72%"></i></div><b>72</b></div><div class="chart-row"><span>Speed impairment <small>35% weight</small></span><div class="chart-track blue"><i style="width:58%"></i></div><b>58</b></div><div class="chart-row"><span>Occupancy <small>20% weight</small></span><div class="chart-track amber"><i style="width:61%"></i></div><b>61</b></div></div><div class="formula-box"><b>Composite congestion score</b><code>C = 0.45D + 0.35S + 0.20O</code><p>D = normalized density · S = speed impairment · O = spot occupancy</p></div></section>
+      <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">THRESHOLD POLICY</div><h2>Congestion Classification</h2></div></div><div class="thresholds"><div><i class="dot green"></i><b>0–29 · Free Flow</b><p>Maintain standard baseline signal timing.</p></div><div><i class="dot amber"></i><b>30–84 · Moderate to Heavy</b><p>Consider adaptive green-time extension, bounded between 15 and 60 seconds.</p></div><div><i class="dot red"></i><b>85–100 · Severe Gridlock</b><p>Evaluate alternate corridors and alert traffic operations.</p></div></div><p class="fineprint">Thresholds and weights are proposed design heuristics from the project presentation, not empirically validated constants.</p></section></div>
+    </section>
+
+    <section class="page" id="page-signals">
+      <div class="page-intro"><div><div class="eyebrow">HUMAN-IN-THE-LOOP CONTROL</div><p>Review bounded signal-timing recommendations. This prototype does not operate physical signals.</p></div><span class="demo-badge">ADVISORY ONLY</span></div>
+      <div class="content-grid"><section class="panel"><div class="panel-heading"><div><div class="panel-kicker">JUNCTION RECOMMENDATION</div><h2>North Junction</h2></div><span class="status-pill moderate">MODERATE–HEAVY</span></div><div class="signal-visual"><div class="traffic-light"><i class="off-red"></i><i class="on-amber"></i><i class="off-green"></i></div><div><div class="panel-kicker">PROPOSED GREEN EXTENSION</div><div class="big-time">+20 <small>SEC</small></div><p class="muted">Within the proposed 15–60 second advisory range.</p></div></div><div class="recommendation"><b>Why this recommendation?</b><p>Elevated vehicle density and road occupancy suggest a longer green phase may help clear the queue. An operator must verify competing approaches and approve any action.</p></div><div class="button-row"><button class="primary-btn" id="approveBtn">Mark as reviewed</button><button class="secondary-btn" id="resetSignal">Reset review status</button></div><div id="reviewMessage" class="review-message">Pending operator review</div></section>
+      <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">SAFETY GUARDRAILS</div><h2>Control Policy</h2></div></div><div class="guard-list"><div><span class="guard-icon">01</span><div><b>Bounded timing</b><p>Proposed green adjustment stays within 15–60 seconds.</p></div></div><div><span class="guard-icon">02</span><div><b>Human approval</b><p>Recommendations are advisory, not autonomous commands.</p></div></div><div><span class="guard-icon">03</span><div><b>Fail-safe fallback</b><p>If confidence is low or a feed is unavailable, revert to verified fixed-time operation.</p></div></div><div><span class="guard-icon">04</span><div><b>Competing traffic phases</b><p>Operator should check fairness and queue risk for all approaches.</p></div></div></div></section></div>
+    </section>
+
+    <section class="page" id="page-vehicles">
+      <div class="page-intro"><div><div class="eyebrow">COMPUTER VISION OUTPUT</div><p>Illustrative vehicle-class distribution representing the planned YOLOv8 detection module.</p></div><span class="demo-badge">NO CAMERA CONNECTED</span></div>
+      <div class="kpi-grid four"><article class="kpi"><div class="kpi-head">CARS</div><div class="kpi-value">684</div><div class="kpi-foot">53.3% of sample</div></article><article class="kpi"><div class="kpi-head">TWO-WHEELERS</div><div class="kpi-value">392</div><div class="kpi-foot">30.5% of sample</div></article><article class="kpi"><div class="kpi-head">BUSES</div><div class="kpi-value">86</div><div class="kpi-foot">6.7% of sample</div></article><article class="kpi"><div class="kpi-head">TRUCKS</div><div class="kpi-value">122</div><div class="kpi-foot">9.5% of sample</div></article></div>
+      <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">CLASSIFICATION PIPELINE</div><h2>Planned Vision Workflow</h2></div><span class="mini-label">YOLOv8 + OPENCV</span></div><div class="pipeline"><div><span>01</span><b>Video stream</b><small>CCTV / webcam input</small></div><i>→</i><div><span>02</span><b>Frame processing</b><small>OpenCV preprocessing</small></div><i>→</i><div><span>03</span><b>Object detection</b><small>YOLOv8 classes + boxes</small></div><i>→</i><div><span>04</span><b>Vehicle metrics</b><small>Count, density, tracking</small></div></div><p class="fineprint">This screen shows illustrative sample counts. Live detection requires a configured camera/video source, model weights and a connected inference backend.</p></section>
+    </section>
+
+    <section class="page" id="page-surveillance">
+      <div class="page-intro"><div><div class="eyebrow">CCTV MONITORING GRID</div><p>Review camera coverage across key corridors and junctions in the demonstration network.</p></div><span class="demo-badge">SIMULATED CAMERA WALL</span></div>
+      <div class="kpi-grid four camera-kpis">
+        <article class="kpi"><div class="kpi-head">CAMERAS REGISTERED</div><div class="kpi-value">09</div><div class="kpi-foot"><span>Across 4 corridors</span></div></article>
+        <article class="kpi"><div class="kpi-head">FEEDS AVAILABLE</div><div class="kpi-value"><span>08</span><small>/ 09</small></div><div class="kpi-foot"><span class="positive">● 8 simulated online</span></div></article>
+        <article class="kpi"><div class="kpi-head">RECORDING STATUS</div><div class="kpi-value">08</div><div class="kpi-foot"><span>Local demo indicators</span></div></article>
+        <article class="kpi"><div class="kpi-head">VISION PROCESSING</div><div class="kpi-value">READY</div><div class="kpi-foot"><span>Backend not connected</span></div></article>
+      </div>
+      <section class="panel surveillance-panel">
+        <div class="panel-heading"><div><div class="panel-kicker">LIVE CAMERA WALL</div><h2>Surveillance Overview</h2></div><div class="camera-wall-tools"><span class="live-chip"><i></i> DEMO FEEDS</span><span class="mini-label">3 × 3 GRID</span></div></div>
+        <div class="camera-grid">
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_01.svg" alt="Illustrative CCTV view of North Ring Road"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 01</span><span class="camera-time">10:17:24</span></div><div class="camera-meta"><div><b>North Ring Road</b><small>North Corridor · Junction 01</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_02.svg" alt="Illustrative CCTV view of Central Avenue"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 02</span><span class="camera-time">10:17:22</span></div><div class="camera-meta"><div><b>Central Avenue</b><small>Central District · Main Road</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_03.svg" alt="Illustrative CCTV view of ITO Junction"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 03</span><span class="camera-time">10:17:19</span></div><div class="camera-meta"><div><b>ITO Junction</b><small>East Corridor · Signal 03</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_04.svg" alt="Illustrative CCTV view of Sector 12 Crossing"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 04</span><span class="camera-time">10:17:16</span></div><div class="camera-meta"><div><b>Sector 12 Crossing</b><small>Sector Connector · Crossing</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_05.svg" alt="Illustrative CCTV view of Metro Corridor"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 05</span><span class="camera-time">10:17:12</span></div><div class="camera-meta"><div><b>Metro Corridor</b><small>Transit Zone · Flyover</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_06.svg" alt="Illustrative CCTV view of Market Street"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 06</span><span class="camera-time">10:17:08</span></div><div class="camera-meta"><div><b>Market Street</b><small>Commercial Zone · Main Gate</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_07.svg" alt="Illustrative CCTV view of Airport Link Road"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 07</span><span class="camera-time">10:17:04</span></div><div class="camera-meta"><div><b>Airport Link Road</b><small>South Corridor · Connector</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card"><div class="camera-image"><img src="assets/cameras/camera_08.svg" alt="Illustrative CCTV view of South Extension"><span class="rec-tag"><i></i> REC</span><span class="cam-number">CAM 08</span><span class="camera-time">10:17:01</span></div><div class="camera-meta"><div><b>South Extension</b><small>South District · Roadside</small></div><span class="camera-state online">ONLINE</span></div></article>
+          <article class="camera-card camera-offline"><div class="camera-image"><img src="assets/cameras/camera_09.svg" alt="Illustrative CCTV view of University Gate"><span class="offline-overlay"><b>FEED UNAVAILABLE</b><small>Signal reconnect pending</small></span><span class="cam-number">CAM 09</span></div><div class="camera-meta"><div><b>University Gate</b><small>Campus Zone · Entry Road</small></div><span class="camera-state offline">OFFLINE</span></div></article>
+        </div>
+        <div class="camera-disclaimer"><b>Prototype notice:</b> These are locally stored illustrative camera-view graphics, not real CCTV footage. Live recording, playback, and AI detection require camera streams and a connected backend.</div>
+      </section>
+    </section>
+
+    <section class="page" id="page-sources">
+      <div class="page-intro"><div><div class="eyebrow">MULTIMODAL DATA FUSION</div><p>Three complementary traffic-data channels described in the synopsis and research presentation.</p></div><span class="demo-badge">SIMULATED SOURCE HEALTH</span></div>
+      <div class="source-grid"><article class="panel source-card"><div class="source-icon cyan">◉</div><div class="source-title"><h2>Computer Vision</h2><span class="status-pill good">DEMO ONLINE</span></div><p>CCTV and webcam feeds provide lane-level visual context, vehicle classification, counts and queue tracking.</p><div class="source-meta"><span>Planned stack</span><b>OpenCV · YOLOv8 · PyTorch</b></div><div class="source-meta"><span>Demo quality indicator</span><b>94%</b></div><div class="progress"><i style="width:94%"></i></div></article>
+      <article class="panel source-card"><div class="source-icon blue">⌁</div><div class="source-title"><h2>IoT Roadside Sensors</h2><span class="status-pill good">DEMO ONLINE</span></div><p>Ultrasonic or inductive-loop sensors estimate vehicle presence, stop-line occupancy and gap intervals.</p><div class="source-meta"><span>Planned hardware</span><b>ESP32 / Arduino</b></div><div class="source-meta"><span>Demo quality indicator</span><b>86%</b></div><div class="progress blue"><i style="width:86%"></i></div></article>
+      <article class="panel source-card"><div class="source-icon amber">⌖</div><div class="source-title"><h2>GPS & Mapping</h2><span class="status-pill warning">DEMO DATA</span></div><p>Location and map services can provide corridor speed, travel duration, road geometry and alternate route context.</p><div class="source-meta"><span>Planned services</span><b>OpenStreetMap / APIs</b></div><div class="source-meta"><span>Demo quality indicator</span><b>78%</b></div><div class="progress amber"><i style="width:78%"></i></div></article></div>
+      <section class="panel fusion-panel"><div class="panel-heading"><div><div class="panel-kicker">DATA FUSION PRINCIPLE</div><h2>From Multiple Inputs to One Traffic Picture</h2></div></div><div class="fusion-steps"><span>Timestamp alignment</span><i>→</i><span>Data cleaning</span><i>→</i><span>Cross-validation</span><i>→</i><span>Congestion scoring</span><i>→</i><span>Operator advisory</span></div><p class="fineprint">Degraded, missing or low-confidence readings should be flagged rather than silently treated as reliable measurements.</p></section>
+    </section>
+
+    <section class="page" id="page-alerts">
+      <div class="page-intro"><div><div class="eyebrow">INCIDENT AWARENESS</div><p>Review sample conditions generated for the dashboard demonstration.</p></div><span class="demo-badge">DEMO ALERTS</span></div>
+      <section class="panel"><div class="panel-heading"><div><div class="panel-kicker">OPERATOR ATTENTION QUEUE</div><h2>Active Alerts</h2></div><span class="mini-label">3 SAMPLE EVENTS</span></div><div class="alert-list"><article><span class="alert-symbol red-bg">!</span><div><b>High congestion — Ring Road North</b><p>Composite score is in the moderate-to-heavy band. Review queue conditions and nearby approaches.</p><small>PRIORITY · HIGH · SAMPLE EVENT</small></div><span class="status-pill critical">OPEN</span></article><article><span class="alert-symbol amber-bg">⌁</span><div><b>Occupancy elevated — Central Avenue</b><p>Spot occupancy indicator is above the normal demonstration range.</p><small>PRIORITY · MEDIUM · SAMPLE EVENT</small></div><span class="status-pill warning">REVIEW</span></article><article><span class="alert-symbol blue-bg">↗</span><div><b>Alternate corridor evaluation</b><p>Evaluate parallel route capacity before issuing any diversion guidance.</p><small>PRIORITY · LOW · SAMPLE EVENT</small></div><span class="status-pill good">INFO</span></article></div></section>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="page-intro"><div><div class="eyebrow">PROJECT CONTEXT</div><p>Dashboard structure mapped to the approved minor-project synopsis and research presentation.</p></div><span class="demo-badge">ACADEMIC PROTOTYPE</span></div>
+      <section class="panel project-hero"><div class="panel-kicker">MINOR PROJECT · HMRITM · 2026</div><h2>AI-Driven Intelligent Traffic Management & Congestion Control System</h2><p>A proposed multimodal traffic-monitoring and decision-support system integrating computer vision, roadside IoT sensing and GPS/location information to estimate congestion and support safer, more efficient traffic operations.</p><div class="project-tags"><span>Computer Vision</span><span>IoT Sensors</span><span>GPS Analytics</span><span>AI / ML</span><span>Adaptive Signal Advisory</span></div></section>
+      <div class="content-grid about-grid"><section class="panel"><div class="panel-heading"><div><div class="panel-kicker">PROJECT OBJECTIVES</div><h2>System Capabilities</h2></div></div><ul class="objective-list"><li>Collect traffic information from cameras, IoT sensors and GPS/location data.</li><li>Detect, classify and count vehicles using computer vision.</li><li>Estimate density, speed and road occupancy.</li><li>Identify and analyze congestion conditions.</li><li>Support bounded adaptive signal timing recommendations.</li><li>Evaluate alternate routes and retain historical traffic information.</li></ul></section><section class="panel"><div class="panel-heading"><div><div class="panel-kicker">PROPOSED TECHNOLOGY</div><h2>Technology Stack</h2></div></div><div class="stack-list"><div><b>Processing</b><span>Python · NumPy · Pandas</span></div><div><b>Vision</b><span>OpenCV · YOLOv8 · PyTorch</span></div><div><b>IoT</b><span>ESP32 / Arduino · Sensors</span></div><div><b>Database</b><span>MySQL 8.0</span></div><div><b>Spatial</b><span>OpenStreetMap / Mapping APIs</span></div><div><b>Operator UI</b><span>Streamlit / Flask concept</span></div></div></section></div>
+      <div class="notice"><b>Prototype scope and integrity note</b><p>This deliverable is a frontend-only demonstration. It does not claim live CCTV access, YOLO inference, IoT hardware connectivity, GPS API access, database persistence, traffic prediction or physical signal control. All displayed metrics are illustrative. Live deployment would require integration, calibration, field testing, privacy assessment and safety validation.</p></div>
+    </section>
+
+    <footer class="footer"><span>TRAFFIC//INTEL · SMART MOBILITY COMMAND</span><span>ACADEMIC PROTOTYPE · SIMULATED DATA ONLY</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body></html>
